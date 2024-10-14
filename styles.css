@@ -29,18 +29,29 @@ body {
 
 /* Particle Background */
 #particles-js {
-    position: absolute;
+    position: fixed; /* Ensure it stays at the top of the viewport */
     top: 0;
     left: 0;
-    width: 100%; /* Adjusted to prevent overflow */
-    height: 100%; /* Scales with viewport */
-    z-index: 0;
+    width: 100vw; /* Ensure it covers the entire viewport width */
+    height: 100vh; /* Ensure it scales to the full height of the viewport */
+    z-index: 0; /* Push particles to the back, so they don't overlap content */
 }
 
-.content-wrapper {
-    position: relative;
-    z-index: 1;
+
+
+.content-wrapper .socials {
+    position: relative; /* Ensure proper stacking within the wrapper */
+    z-index: 1; /* Ensures socials stay above both content and particles */
 }
+.main-content {
+    position: relative; /* Ensure proper stacking within the wrapper */
+    z-index: 1; /* Ensures content stays above particles */
+    -webkit-user-select: none; /* Safari */
+    -moz-user-select: none;    /* Firefox */
+    -ms-user-select: none;     /* Internet Explorer/Edge */
+    user-select: none;          /* Standard syntax */
+}
+
 /* Hero Content */
 .hero-content {
     display: flex;

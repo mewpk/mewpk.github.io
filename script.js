@@ -43,3 +43,16 @@ gsap.utils.toArray(".card").forEach((card) => {
     duration: 1,
   });
 });
+
+// Disable right-click menu
+document.addEventListener('contextmenu', function (e) {
+  e.preventDefault();
+});
+
+// Disable Ctrl + C (Copy)
+document.addEventListener('keydown', function (e) {
+  if (e.ctrlKey && (e.key === 'c' || e.key === 'u')) {
+      e.preventDefault();
+      alert('Copying is disabled on this page.');
+  }
+});
