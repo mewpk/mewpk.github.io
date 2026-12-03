@@ -56,7 +56,7 @@
 
   <!-- CSS: eq-theme.css is the ExtraQube house theme, copied as is. Site rules go in styles.css. -->
   <link rel="stylesheet" href="eq-theme.css">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 
   <!-- Before first paint: restore the saved theme, and let CSS know scripts run -->
   <script>
@@ -82,57 +82,62 @@
   </nav>
 
   <main id="top">
-    <!-- The cube stays beside the text: whole in the hero, pulled apart into layers in the stack -->
-    <div class="story">
-      <div class="stage" aria-hidden="true"><canvas class="cube"></canvas></div>
+    <!-- One line runs from the phone to the e-mail address; script.js draws it as the page scrolls -->
+    <svg class="wire" aria-hidden="true"><path class="wire-off"/><path class="wire-glow"/><path class="wire-on"/><g class="wire-stops"></g><circle class="wire-head" r="7"/></svg>
 
-      <div class="story-text">
-        <header class="hero" data-layer="-1">
-          <p class="me"><img src="assets/me-face.webp" alt="" width="60" height="60"><span><strong>Patsakorn Thong-un (Mew)</strong><span class="open-to">Available for opportunities</span></span></p>
-          <h1>I build the app and <span class="eq-gradient-text">the platform under it</span></h1>
+    <header class="hero">
+      <div>
+        <p class="me"><strong>Patsakorn Thong-un (Mew)</strong><span class="open-to">Available for opportunities</span></p>
+        <h1>I build the app and <span class="eq-gradient-text">the platform under it</span></h1>
           <p class="hero-lede">DevOps engineer and full-stack developer. Now a Platform Service Engineer at SCB TechX, certified CKA and CKAD.</p>
           <p class="hero-cta"><a class="eq-btn" href="#contact">Get in touch</a><a class="eq-btn eq-btn--quiet" href="#experience">See my work</a></p>
-        </header>
+      </div>
+      <figure class="person"><img src="assets/me.webp" alt="Mew in a white knit shirt, looking up from the phone" width="633" height="1133"></figure>
+    </header>
 
-        <section id="skills" aria-labelledby="skills-title">
+    <section id="skills" aria-labelledby="skills-title">
           <h2 class="visually-hidden" id="skills-title">Stack</h2>
-        <article class="step" id="application" data-layer="2">
-          <h3>Application</h3>
-          <p class="step-lede">What people use: web front ends, the APIs behind them and their data.</p>
+        <article class="step" id="application">
+          <div class="step-head">
+            <h3>Application</h3>
+            <p class="step-lede">What people use: web front ends, the APIs behind them and their data.</p>
+            <p class="proof">At Artmosphere I built an AI-powered platform that detects copyright infringement, with Next.js, NestJS and PostgreSQL.</p>
+          </div>
           <dl class="skills">
             <div><dt>Languages</dt><dd><ul><li class="top">Python <small>Expert</small></li><li class="top">JavaScript <small>Expert</small></li><li class="top">HTML <small>Expert</small></li><li class="top">CSS <small>Expert</small></li><li>TypeScript</li><li>Go</li><li>Java</li><li>C</li><li>C++</li><li>C#</li></ul></dd></div>
             <div><dt>Frontend</dt><dd><ul><li class="top">React <small>Expert</small></li><li class="top">Tailwind CSS <small>Expert</small></li><li>Next.js</li><li>Redux</li><li>Material UI</li><li>Chakra UI</li><li>Ant Design</li><li>Figma</li></ul></dd></div>
             <div><dt>Backend</dt><dd><ul><li class="top">Express.js <small>Expert</small></li><li>NestJS</li><li>Node.js</li><li>Spring Boot</li><li>.NET</li><li>Postman</li></ul></dd></div>
             <div><dt>Database</dt><dd><ul><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li></ul></dd></div>
           </dl>
-          <p class="proof">At Artmosphere I built an AI-powered platform that detects copyright infringement, with Next.js, NestJS and PostgreSQL.</p>
         </article>
 
-        <article class="step" id="delivery" data-layer="1">
-          <h3>Delivery</h3>
-          <p class="step-lede">How a change gets from a commit to production, and what checks it on the way.</p>
+        <article class="step" id="delivery">
+          <div class="step-head">
+            <h3>Delivery</h3>
+            <p class="step-lede">How a change gets from a commit to production, and what checks it on the way.</p>
+            <p class="proof">At SCB TechX I design Jenkins pipelines with SonarQube scanning for code quality and security.</p>
+          </div>
           <dl class="skills">
             <div><dt>CI/CD</dt><dd><ul><li class="top">Git <small>Advanced</small></li><li class="top">GitHub <small>Advanced</small></li><li>GitHub Actions</li><li>Jenkins</li><li>GitLab</li></ul></dd></div>
             <div><dt>Security</dt><dd><ul><li>HashiCorp Vault</li><li>SonarQube</li><li>Pentest</li><li>Vulnerability assessment</li></ul></dd></div>
             <div><dt>Practices</dt><dd><ul><li>DevSecOps</li><li>SRE</li><li>Agile (Scrum)</li></ul></dd></div>
           </dl>
-          <p class="proof">At SCB TechX I design Jenkins pipelines with SonarQube scanning for code quality and security.</p>
         </article>
 
-        <article class="step" id="platform" data-layer="0">
-          <h3>Platform</h3>
-          <p class="step-lede">What all of it runs on, and how I know it is still running.</p>
+        <article class="step" id="platform">
+          <div class="step-head">
+            <h3>Platform</h3>
+            <p class="step-lede">What all of it runs on, and how I know it is still running.</p>
+            <p class="proof">At Cloud NC I managed a Kubernetes cluster of 100+ VMs at 99.9% uptime.</p>
+          </div>
           <dl class="skills">
             <div><dt>Containers</dt><dd><ul><li class="top">Kubernetes <small>Advanced</small></li><li class="top">Docker <small>Advanced</small></li><li class="top">Kubespray <small>Advanced</small></li><li>Helm</li><li>Kubesphere</li><li>containerd</li></ul></dd></div>
             <div><dt>Cloud</dt><dd><ul><li>AWS</li><li>Azure</li><li>GCP</li><li>Cloudflare</li><li>Terraform</li><li>Ansible</li></ul></dd></div>
             <div><dt>Operations</dt><dd><ul><li class="top">Airflow <small>Expert</small></li><li class="top">Linux <small>Advanced</small></li><li>Prometheus</li><li>Grafana</li><li>Nginx</li></ul></dd></div>
             <div><dt>Storage</dt><dd><ul><li>GlusterFS</li><li>NFS Ganesha</li></ul></dd></div>
           </dl>
-          <p class="proof">At Cloud NC I managed a Kubernetes cluster of 100+ VMs at 99.9% uptime.</p>
         </article>
         </section>
-      </div>
-    </div>
 
     <section id="experience" class="section" aria-labelledby="experience-title">
       <div class="section-head">
@@ -216,7 +221,6 @@
     </section>
 
     <section id="contact" class="section contact" aria-labelledby="contact-title">
-      <img class="portrait" src="assets/me-portrait.webp" alt="Mew standing by a pond, phone in hand" width="1000" height="1225" loading="lazy">
       <div>
         <h2 id="contact-title">Let's work together</h2>
         <p>I'm always interested in hearing about new projects and opportunities.</p>
@@ -233,6 +237,6 @@
 
   <footer class="eq-footer">&copy; 2025 Patsakorn Thong-un</footer>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
