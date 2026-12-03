@@ -1,3 +1,26 @@
+const root = document.documentElement;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ===== Theme Toggle =====
+const themeToggle = document.querySelector('.theme-toggle');
+
+function setTheme(theme) {
+  root.dataset.theme = theme;
+  themeToggle.setAttribute('aria-pressed', String(theme === 'light'));
+}
+
+setTheme(root.dataset.theme);
+
+themeToggle.addEventListener('click', () => {
+  const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  setTheme(theme);
+  try {
+    localStorage.setItem('theme', theme);
+  } catch (e) {
+    // Storage blocked: the choice lasts for this page view only
+  }
+});
+
 // ===== Typing Effect =====
 const typingTexts = [
   "DevOps Engineer",
@@ -7,21 +30,16 @@ const typingTexts = [
   "Problem Solver"
 ];
 
-let textIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
+// The page ships with the first text in place, so start by deleting it
 const typingElement = document.querySelector('.typing-text');
+let textIndex = 0;
+let charIndex = typingTexts[0].length;
+let isDeleting = true;
 
 function typeText() {
   const currentText = typingTexts[textIndex];
-
-  if (isDeleting) {
-    typingElement.textContent = currentText.substring(0, charIndex - 1);
-    charIndex--;
-  } else {
-    typingElement.textContent = currentText.substring(0, charIndex + 1);
-    charIndex++;
-  }
+  charIndex += isDeleting ? -1 : 1;
+  typingElement.textContent = currentText.substring(0, charIndex);
 
   let typeSpeed = isDeleting ? 50 : 100;
 
@@ -37,200 +55,50 @@ function typeText() {
   setTimeout(typeText, typeSpeed);
 }
 
-// Start typing effect
-document.addEventListener('DOMContentLoaded', () => {
-  if (typingElement) {
-    setTimeout(typeText, 1000);
-  }
-});
+if (!reducedMotion) {
+  setTimeout(typeText, 2000);
+}
 
 // ===== Mobile Navigation Toggle =====
 const navToggle = document.querySelector('.nav-toggle');
 const navLinks = document.querySelector('.nav-links');
 
-if (navToggle) {
-  navToggle.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-    navToggle.classList.toggle('active');
+function setNavOpen(open) {
+  navLinks.classList.toggle('active', open);
+  navToggle.classList.toggle('active', open);
+  navToggle.setAttribute('aria-expanded', String(open));
+}
+
+navToggle.addEventListener('click', () => setNavOpen(!navLinks.classList.contains('active')));
+navLinks.addEventListener('click', () => setNavOpen(false));
+
+// ===== Back to Top Button and Active Navigation Link =====
+const backToTop = document.querySelector('.back-to-top');
+const sections = document.querySelectorAll('section[id]');
+
+function onScroll() {
+  backToTop.classList.toggle('visible', window.scrollY > 500);
+
+  sections.forEach(section => {
+    const navLink = document.querySelector(`.nav-links a[href="#${section.id}"]`);
+    if (!navLink) return;
+    const top = section.offsetTop - 110;
+    navLink.classList.toggle('active', window.scrollY >= top && window.scrollY < top + section.offsetHeight);
   });
 }
 
-// Close mobile nav when clicking a link
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('active');
-    navToggle.classList.remove('active');
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// ===== Scroll Reveal =====
+const revealObserver = new IntersectionObserver(entries => {
+  entries.filter(entry => entry.isIntersecting).forEach(entry => {
+    entry.target.classList.add('shown');
+    revealObserver.unobserve(entry.target);
   });
+}, { rootMargin: '0px 0px -8% 0px' });
+
+document.querySelectorAll('.section-header, .section .eq-card').forEach(element => {
+  element.classList.add('reveal');
+  revealObserver.observe(element);
 });
-
-// ===== Back to Top Button =====
-const backToTop = document.querySelector('.back-to-top');
-
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 500) {
-    backToTop.classList.add('visible');
-  } else {
-    backToTop.classList.remove('visible');
-  }
-});
-
-// ===== Smooth Scroll for Safari =====
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function(e) {
-    e.preventDefault();
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) {
-      target.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
-    }
-  });
-});
-
-// ===== GSAP Animations =====
-document.addEventListener('DOMContentLoaded', () => {
-  // Check if GSAP is loaded
-  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-    gsap.registerPlugin(ScrollTrigger);
-
-    // About cards animation
-    gsap.utils.toArray('.about-card').forEach((card, i) => {
-      gsap.from(card, {
-        scrollTrigger: {
-          trigger: card,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse'
-        },
-        opacity: 0,
-        y: 50,
-        duration: 0.8,
-        delay: i * 0.1
-      });
-    });
-
-    // Skill categories animation
-    gsap.utils.toArray('.skill-category').forEach((card, i) => {
-      gsap.from(card, {
-        scrollTrigger: {
-          trigger: card,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse'
-        },
-        opacity: 0,
-        y: 40,
-        duration: 0.6,
-        delay: i * 0.1
-      });
-    });
-
-    // Timeline items animation
-    gsap.utils.toArray('.timeline-item').forEach((item, i) => {
-      gsap.from(item, {
-        scrollTrigger: {
-          trigger: item,
-          start: 'top 80%',
-          toggleActions: 'play none none reverse'
-        },
-        opacity: 0,
-        x: -50,
-        duration: 0.8,
-        delay: i * 0.2
-      });
-    });
-
-    // Certification cards animation
-    gsap.utils.toArray('.cert-card').forEach((card, i) => {
-      gsap.from(card, {
-        scrollTrigger: {
-          trigger: card,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse'
-        },
-        opacity: 0,
-        scale: 0.9,
-        duration: 0.6,
-        delay: i * 0.15
-      });
-    });
-
-    // Contact cards animation
-    gsap.utils.toArray('.contact-card').forEach((card, i) => {
-      gsap.from(card, {
-        scrollTrigger: {
-          trigger: card,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse'
-        },
-        opacity: 0,
-        y: 30,
-        duration: 0.6,
-        delay: i * 0.1
-      });
-    });
-
-    // Section headers animation
-    gsap.utils.toArray('.section-header').forEach(header => {
-      gsap.from(header, {
-        scrollTrigger: {
-          trigger: header,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse'
-        },
-        opacity: 0,
-        y: 30,
-        duration: 0.8
-      });
-    });
-  }
-});
-
-// ===== Navbar Background on Scroll =====
-const navbar = document.querySelector('.navbar');
-
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 50) {
-    navbar.style.background = 'rgba(15, 15, 26, 0.95)';
-    navbar.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.3)';
-  } else {
-    navbar.style.background = 'rgba(15, 15, 26, 0.8)';
-    navbar.style.boxShadow = 'none';
-  }
-});
-
-// ===== Active Navigation Link =====
-const sections = document.querySelectorAll('section[id]');
-
-window.addEventListener('scroll', () => {
-  const scrollY = window.scrollY;
-
-  sections.forEach(section => {
-    const sectionHeight = section.offsetHeight;
-    const sectionTop = section.offsetTop - 100;
-    const sectionId = section.getAttribute('id');
-    const navLink = document.querySelector(`.nav-links a[href="#${sectionId}"]`);
-
-    if (navLink) {
-      if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-        navLink.classList.add('active');
-      } else {
-        navLink.classList.remove('active');
-      }
-    }
-  });
-});
-
-// ===== Skill Tags Hover Effect =====
-document.querySelectorAll('.tag').forEach(tag => {
-  tag.addEventListener('mouseenter', function() {
-    this.style.transform = 'translateY(-2px)';
-  });
-
-  tag.addEventListener('mouseleave', function() {
-    this.style.transform = 'translateY(0)';
-  });
-});
-
-// ===== Console Easter Egg =====
-console.log('%c Welcome to my portfolio! ', 'background: linear-gradient(135deg, #6366f1, #ec4899); color: white; font-size: 16px; padding: 10px 20px; border-radius: 8px;');
-console.log('%c Built with passion by Mew Patsakorn ', 'color: #818cf8; font-size: 12px;');

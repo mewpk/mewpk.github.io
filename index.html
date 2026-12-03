@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Patsakorn Thong-un (Mew) — DevOps Engineer & Full-Stack Developer. CKA/CKAD certified. Kubernetes, AWS, React, and more.">
+  <meta name="description" content="Patsakorn Thong-un (Mew), DevOps Engineer & Full-Stack Developer. CKA/CKAD certified. Kubernetes, AWS, React, and more.">
   <meta name="keywords" content="พัสกร ทองอุ่น, Patsakorn Thong-un, Mew, DevOps Engineer, Full-Stack Developer, Kubernetes, CKA, CKAD, AWS, Portfolio">
   <meta name="author" content="Patsakorn Thong-un">
   <title>Mew Patsakorn | DevOps Engineer & Full-Stack Developer</title>
 
   <!-- Open Graph -->
   <meta property="og:title" content="Mew Patsakorn | DevOps Engineer & Full-Stack Developer">
-  <meta property="og:description" content="Patsakorn Thong-un (Mew) — DevOps Engineer & Full-Stack Developer. CKA/CKAD certified. Kubernetes, AWS, React, and more.">
+  <meta property="og:description" content="Patsakorn Thong-un (Mew), DevOps Engineer & Full-Stack Developer. CKA/CKAD certified. Kubernetes, AWS, React, and more.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mewpk.github.io/">
   <meta property="og:image" content="https://mewpk.github.io/assets/ME.JPG">
@@ -18,7 +18,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Mew Patsakorn | DevOps Engineer & Full-Stack Developer">
-  <meta name="twitter:description" content="Patsakorn Thong-un (Mew) — DevOps Engineer & Full-Stack Developer. CKA/CKAD certified. Kubernetes, AWS, React, and more.">
+  <meta name="twitter:description" content="Patsakorn Thong-un (Mew), DevOps Engineer & Full-Stack Developer. CKA/CKAD certified. Kubernetes, AWS, React, and more.">
   <meta name="twitter:image" content="https://mewpk.github.io/assets/ME.JPG">
 
   <!-- Canonical URL -->
@@ -30,7 +30,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300..700&family=IBM+Plex+Mono:wght@400;500&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -58,41 +58,37 @@
   }
   </script>
 
-  <!-- CSS -->
-  <link rel="stylesheet" href="styles.css">
+  <!-- CSS: eq-theme.css is the ExtraQube house theme, copied as is. Site rules go in styles.css. -->
+  <link rel="stylesheet" href="eq-theme.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 
-  <!-- GSAP -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+  <!-- Before first paint: restore the saved theme, and let CSS know scripts run -->
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch (e) { /* storage blocked: stay on the default theme */ }
+  </script>
+
 </head>
 
-<body>
-  <!-- Animated Background -->
-  <div class="bg-animation">
-    <div class="bg-gradient"></div>
-    <div class="bg-grid"></div>
-    <div class="floating-shapes">
-      <div class="shape shape-1"></div>
-      <div class="shape shape-2"></div>
-      <div class="shape shape-3"></div>
-      <div class="shape shape-4"></div>
-      <div class="shape shape-5"></div>
-    </div>
-  </div>
-
+<body class="eq-base eq-ambient">
   <!-- Navigation -->
   <nav class="navbar">
     <div class="nav-brand">
       <span class="brand-icon">M</span>
       <span class="brand-text">Mew.dev</span>
     </div>
-    <div class="nav-links">
+    <div class="nav-links" id="nav-links">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </div>
-    <button class="nav-toggle" aria-label="Toggle navigation">
+    <button class="theme-toggle" type="button" aria-label="Light theme" aria-pressed="false">
+      <span class="theme-toggle-knob"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></span>
+    </button>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
       <span></span>
       <span></span>
       <span></span>
@@ -109,23 +105,22 @@
         <span class="badge-dot"></span>
         Available for opportunities
       </div>
-      <h1 class="hero-title">
-        Hi, I'm <span class="gradient-text">Mew</span>
+      <h1 class="hero-title eq-title">
+        Hi, I'm <span class="eq-gradient-text">Mew</span>
         <span class="wave">👋</span>
       </h1>
       <h2 class="hero-subtitle">
-        <span class="typing-text"></span>
-        <span class="cursor">|</span>
+        <span class="typing-text">DevOps Engineer</span><span class="cursor" aria-hidden="true"></span>
       </h2>
-      <p class="hero-description">
+      <p class="hero-description eq-lede">
         DevOps Engineer & Full-Stack Developer passionate about building scalable infrastructure and beautiful applications.
       </p>
       <div class="hero-cta">
-        <a href="#contact" class="btn btn-primary">
+        <a href="#contact" class="eq-btn">
           <i class="fas fa-paper-plane"></i>
           Get in Touch
         </a>
-        <a href="#experience" class="btn btn-secondary">
+        <a href="#experience" class="eq-btn eq-btn--quiet">
           <i class="fas fa-briefcase"></i>
           View Work
         </a>
@@ -148,12 +143,6 @@
         </a>
       </div>
     </div>
-    <div class="scroll-indicator">
-      <div class="mouse">
-        <div class="wheel"></div>
-      </div>
-      <span>Scroll Down</span>
-    </div>
   </section>
 
   <!-- About Section -->
@@ -161,10 +150,10 @@
     <div class="container">
       <div class="section-header">
         <span class="section-tag">About Me</span>
-        <h2 class="section-title">Who I Am</h2>
+        <h2 class="section-title">Who <em>I Am</em></h2>
       </div>
       <div class="about-content">
-        <div class="about-card glass-card">
+        <div class="about-card eq-card">
           <div class="about-icon">
             <i class="fas fa-graduation-cap"></i>
           </div>
@@ -173,7 +162,7 @@
           <p>King Mongkut's Institute of Technology Ladkrabang (KMITL)</p>
           <span class="badge">Expected 2026</span>
         </div>
-        <div class="about-card glass-card">
+        <div class="about-card eq-card">
           <div class="about-icon">
             <i class="fas fa-rocket"></i>
           </div>
@@ -182,13 +171,13 @@
           <p>Building production-grade systems and leading DevOps initiatives</p>
           <span class="badge">Professional</span>
         </div>
-        <div class="about-card glass-card">
+        <div class="about-card eq-card">
           <div class="about-icon">
             <i class="fas fa-trophy"></i>
           </div>
           <h3>Achievements</h3>
           <p class="highlight-text">Multiple Awards</p>
-          <p>Robot-Sillapa 🥇 | STEM Robotic 🥉 | Great Thinker 🏆</p>
+          <p>Robot-Sillapa 🥇<br>STEM Robotic 🥉<br>Great Thinker 🏆</p>
           <span class="badge">Award Winner</span>
         </div>
       </div>
@@ -200,14 +189,14 @@
     <div class="container">
       <div class="section-header">
         <span class="section-tag">My Skills</span>
-        <h2 class="section-title">Technical Expertise</h2>
+        <h2 class="section-title">Technical <em>Expertise</em></h2>
       </div>
 
       <div class="skills-container">
         <!-- DevOps -->
-        <div class="skill-category glass-card">
+        <div class="skill-category eq-card">
           <div class="skill-header">
-            <div class="skill-icon devops">
+            <div class="skill-icon">
               <i class="fas fa-infinity"></i>
             </div>
             <div>
@@ -236,9 +225,9 @@
         </div>
 
         <!-- Languages -->
-        <div class="skill-category glass-card">
+        <div class="skill-category eq-card">
           <div class="skill-header">
-            <div class="skill-icon languages">
+            <div class="skill-icon">
               <i class="fas fa-code"></i>
             </div>
             <div>
@@ -261,9 +250,9 @@
         </div>
 
         <!-- Frontend -->
-        <div class="skill-category glass-card">
+        <div class="skill-category eq-card">
           <div class="skill-header">
-            <div class="skill-icon frontend">
+            <div class="skill-icon">
               <i class="fas fa-palette"></i>
             </div>
             <div>
@@ -277,15 +266,15 @@
             <span class="tag"><i class="devicon-tailwindcss-plain"></i> Tailwind CSS (Expert)</span>
             <span class="tag"><i class="devicon-materialui-plain"></i> Material UI</span>
             <span class="tag"><i class="fas fa-bolt"></i> Chakra UI</span>
-            <span class="tag"><i class="devicon-antdesign-plain"></i> Ant Design</span>
+            <span class="tag"><i class="fas fa-gem"></i> Ant Design</span>
             <span class="tag"><i class="devicon-redux-original"></i> Redux</span>
           </div>
         </div>
 
         <!-- Backend -->
-        <div class="skill-category glass-card">
+        <div class="skill-category eq-card">
           <div class="skill-header">
-            <div class="skill-icon backend">
+            <div class="skill-icon">
               <i class="fas fa-server"></i>
             </div>
             <div>
@@ -304,9 +293,9 @@
         </div>
 
         <!-- Database -->
-        <div class="skill-category glass-card">
+        <div class="skill-category eq-card">
           <div class="skill-header">
-            <div class="skill-icon database">
+            <div class="skill-icon">
               <i class="fas fa-database"></i>
             </div>
             <div>
@@ -322,9 +311,9 @@
         </div>
 
         <!-- Security -->
-        <div class="skill-category glass-card">
+        <div class="skill-category eq-card">
           <div class="skill-header">
-            <div class="skill-icon security">
+            <div class="skill-icon">
               <i class="fas fa-shield-alt"></i>
             </div>
             <div>
@@ -341,9 +330,9 @@
         </div>
 
         <!-- Tools & Systems -->
-        <div class="skill-category glass-card">
+        <div class="skill-category eq-card">
           <div class="skill-header">
-            <div class="skill-icon tools">
+            <div class="skill-icon">
               <i class="fas fa-tools"></i>
             </div>
             <div>
@@ -365,9 +354,9 @@
         </div>
 
         <!-- Methodologies -->
-        <div class="skill-category glass-card">
+        <div class="skill-category eq-card">
           <div class="skill-header">
-            <div class="skill-icon methodologies">
+            <div class="skill-icon">
               <i class="fas fa-sitemap"></i>
             </div>
             <div>
@@ -390,7 +379,7 @@
     <div class="container">
       <div class="section-header">
         <span class="section-tag">My Journey</span>
-        <h2 class="section-title">Work Experience</h2>
+        <h2 class="section-title">Work <em>Experience</em></h2>
       </div>
 
       <div class="timeline">
@@ -399,7 +388,7 @@
           <div class="timeline-marker">
             <i class="fas fa-building"></i>
           </div>
-          <div class="timeline-content glass-card">
+          <div class="timeline-content eq-card">
             <div class="timeline-header">
               <span class="timeline-date">Apr 2025 - Present</span>
               <span class="timeline-badge current">Current</span>
@@ -428,7 +417,7 @@
           <div class="timeline-marker">
             <i class="fas fa-cloud"></i>
           </div>
-          <div class="timeline-content glass-card">
+          <div class="timeline-content eq-card">
             <div class="timeline-header">
               <span class="timeline-date">Apr 2024 - Dec 2025</span>
             </div>
@@ -455,7 +444,7 @@
           <div class="timeline-marker">
             <i class="fas fa-palette"></i>
           </div>
-          <div class="timeline-content glass-card">
+          <div class="timeline-content eq-card">
             <div class="timeline-header">
               <span class="timeline-date">Feb 2024 - May 2025</span>
             </div>
@@ -481,7 +470,7 @@
           <div class="timeline-marker">
             <i class="fas fa-brain"></i>
           </div>
-          <div class="timeline-content glass-card">
+          <div class="timeline-content eq-card">
             <div class="timeline-header">
               <span class="timeline-date">Feb 2024 - May 2025</span>
             </div>
@@ -506,7 +495,7 @@
           <div class="timeline-marker">
             <i class="fas fa-plane"></i>
           </div>
-          <div class="timeline-content glass-card">
+          <div class="timeline-content eq-card">
             <div class="timeline-header">
               <span class="timeline-date">Apr 2024 - Dec 2025</span>
             </div>
@@ -532,7 +521,7 @@
           <div class="timeline-marker">
             <i class="fas fa-video"></i>
           </div>
-          <div class="timeline-content glass-card">
+          <div class="timeline-content eq-card">
             <div class="timeline-header">
               <span class="timeline-date">Nov 2023 - Jun 2024</span>
             </div>
@@ -556,7 +545,7 @@
           <div class="timeline-marker">
             <i class="fas fa-file-pdf"></i>
           </div>
-          <div class="timeline-content glass-card">
+          <div class="timeline-content eq-card">
             <div class="timeline-header">
               <span class="timeline-date">Dec 2022 - May 2023</span>
             </div>
@@ -583,12 +572,12 @@
     <div class="container">
       <div class="section-header">
         <span class="section-tag">Credentials</span>
-        <h2 class="section-title">Certifications</h2>
+        <h2 class="section-title"><em>Certifications</em></h2>
       </div>
       <div class="cert-badges">
-        <div class="cert-badge">
+        <div class="cert-badge eq-card">
           <div class="cert-badge-icon">
-            <img src="assets/CKA.jpg" alt="CKA Badge" loading="lazy">
+            <img src="assets/cka-badge.svg" alt="CKA Badge" loading="lazy">
           </div>
           <div class="cert-badge-info">
             <span class="cert-badge-issuer">The Linux Foundation</span>
@@ -599,9 +588,9 @@
             <i class="fas fa-check-circle"></i> Verified
           </div>
         </div>
-        <div class="cert-badge">
+        <div class="cert-badge eq-card">
           <div class="cert-badge-icon">
-            <img src="assets/CKAD.jpg" alt="CKAD Badge" loading="lazy">
+            <img src="assets/ckad-badge.svg" alt="CKAD Badge" loading="lazy">
           </div>
           <div class="cert-badge-info">
             <span class="cert-badge-issuer">The Linux Foundation</span>
@@ -621,7 +610,7 @@
     <div class="container">
       <div class="section-header">
         <span class="section-tag">Get In Touch</span>
-        <h2 class="section-title">Let's Work Together</h2>
+        <h2 class="section-title">Let's <em>Work Together</em></h2>
       </div>
       <div class="contact-content">
         <p class="contact-description">
@@ -629,21 +618,21 @@
           Feel free to reach out!
         </p>
         <div class="contact-cards">
-          <a href="mailto:psk.mewpk@gmail.com" class="contact-card glass-card">
+          <a href="mailto:psk.mewpk@gmail.com" class="contact-card eq-card">
             <div class="contact-icon">
               <i class="fas fa-envelope"></i>
             </div>
             <h3>Email</h3>
             <p>psk.mewpk@gmail.com</p>
           </a>
-          <a href="https://www.linkedin.com/in/mewpk/" target="_blank" class="contact-card glass-card">
+          <a href="https://www.linkedin.com/in/mewpk/" target="_blank" class="contact-card eq-card">
             <div class="contact-icon">
               <i class="fab fa-linkedin"></i>
             </div>
             <h3>LinkedIn</h3>
             <p>Patsakorn Thong-un</p>
           </a>
-          <a href="https://github.com/mewpk" target="_blank" class="contact-card glass-card">
+          <a href="https://github.com/mewpk" target="_blank" class="contact-card eq-card">
             <div class="contact-icon">
               <i class="fab fa-github"></i>
             </div>
@@ -656,7 +645,7 @@
   </section>
 
   <!-- Footer -->
-  <footer class="footer">
+  <footer class="footer eq-footer">
     <div class="container">
       <div class="footer-content">
         <div class="footer-brand">
@@ -665,9 +654,9 @@
         </div>
         <p>&copy; 2025 Patsakorn Thong-un. Built with passion.</p>
         <div class="footer-socials">
-          <a href="https://github.com/mewpk" target="_blank"><i class="fab fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/mewpk/" target="_blank"><i class="fab fa-linkedin"></i></a>
-          <a href="https://www.facebook.com/mewpkk" target="_blank"><i class="fab fa-facebook"></i></a>
+          <a href="https://github.com/mewpk" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/mewpk/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a href="https://www.facebook.com/mewpkk" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
         </div>
       </div>
     </div>
@@ -678,6 +667,6 @@
     <i class="fas fa-arrow-up"></i>
   </a>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
