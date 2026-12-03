@@ -110,7 +110,8 @@ function tick() {
   const ease = reducedMotion ? 1 : 0.09;
   spread += ((activeLayer >= 0 ? 1 : 0) - spread) * ease;
   lean += (pointerLean - lean) * ease;
-  if (!reducedMotion) yaw += 0.0016;
+  // Sway around the corner-on view: a full spin would pass through flat, head-on angles
+  if (!reducedMotion) yaw = Math.PI / 4 + Math.sin(performance.now() / 2600) * 0.16;
   layers.forEach((layer, level) => {
     layer.heat += ((level === activeLayer ? 1 : 0) - layer.heat) * ease;
     layer.turn += (layer.turnTo - layer.turn) * ease;
@@ -136,6 +137,13 @@ function turnLayer(level) {
   schedule();
 }
 
+// Back in the hero: finish every turn, so the pink corner faces the reader again
+function solve() {
+  const full = Math.PI * 2;
+  layers.forEach(layer => { layer.turnTo = Math.ceil(layer.turnTo / full - 0.01) * full; });
+  schedule();
+}
+
 readPalette();
 new ResizeObserver(resize).observe(canvas);
 new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }).observe(canvas);
@@ -145,14 +153,14 @@ const reading = new IntersectionObserver(entries => {
   entries.filter(entry => entry.isIntersecting).forEach(entry => {
     activeLayer = Number(entry.target.dataset.layer);
     if (activeLayer >= 0) turnLayer(activeLayer);
-    schedule();
+    else solve();
   });
 }, { rootMargin: '-60% 0px -39% 0px' });
 document.querySelectorAll('[data-layer]').forEach(step => reading.observe(step));
 
 // Play: the cube leans to the pointer, and a click turns the layer under it
 window.addEventListener('pointermove', event => {
-  if (event.pointerType === 'mouse') pointerLean = (event.clientX / window.innerWidth - 0.5) * 0.7;
+  if (event.pointerType === 'mouse') pointerLean = (event.clientX / window.innerWidth - 0.5) * 0.5;
 }, { passive: true });
 canvas.addEventListener('click', event => {
   const fromTop = event.offsetY / canvas.clientHeight;
