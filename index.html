@@ -32,10 +32,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300..700&family=IBM+Plex+Mono:wght@400;500&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css" rel="stylesheet">
-
   <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨‍💻</text></svg>">
 
@@ -60,7 +56,7 @@
 
   <!-- CSS: eq-theme.css is the ExtraQube house theme, copied as is. Site rules go in styles.css. -->
   <link rel="stylesheet" href="eq-theme.css">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 
   <!-- Before first paint: restore the saved theme, and let CSS know scripts run -->
   <script>
@@ -73,600 +69,170 @@
 </head>
 
 <body class="eq-base eq-ambient">
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="nav-brand">
-      <span class="brand-icon">M</span>
-      <span class="brand-text">Mew.dev</span>
-    </div>
+  <nav class="navbar" aria-label="Main">
+    <a class="nav-brand" href="#top"><span class="brand-icon">M</span>Mew.dev</a>
     <div class="nav-links" id="nav-links">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
+      <a href="#skills">Stack</a>
+      <a href="#experience">Work</a>
+      <a href="#certifications">Credentials</a>
       <a href="#contact">Contact</a>
     </div>
-    <button class="theme-toggle" type="button" aria-label="Light theme" aria-pressed="false">
-      <span class="theme-toggle-knob"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></span>
-    </button>
-    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+    <button class="theme-toggle" type="button" aria-label="Light theme" aria-pressed="false"><span class="theme-toggle-knob"></span></button>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
   </nav>
 
-  <!-- Hero Section -->
-  <section id="hero" class="hero">
-    <div class="hero-content">
-      <div class="hero-avatar">
-        <img src="assets/ME.JPG" alt="Patsakorn Thong-un (Mew)" />
-      </div>
-      <div class="hero-badge">
-        <span class="badge-dot"></span>
-        Available for opportunities
-      </div>
-      <h1 class="hero-title eq-title">
-        Hi, I'm <span class="eq-gradient-text">Mew</span>
-        <span class="wave">👋</span>
-      </h1>
-      <h2 class="hero-subtitle">
-        <span class="typing-text">DevOps Engineer</span><span class="cursor" aria-hidden="true"></span>
-      </h2>
-      <p class="hero-description eq-lede">
-        DevOps Engineer & Full-Stack Developer passionate about building scalable infrastructure and beautiful applications.
-      </p>
-      <div class="hero-cta">
-        <a href="#contact" class="eq-btn">
-          <i class="fas fa-paper-plane"></i>
-          Get in Touch
-        </a>
-        <a href="#experience" class="eq-btn eq-btn--quiet">
-          <i class="fas fa-briefcase"></i>
-          View Work
-        </a>
-      </div>
-      <div class="hero-socials">
-        <a href="https://github.com/mewpk" target="_blank" class="social-link" aria-label="GitHub">
-          <i class="fab fa-github"></i>
-        </a>
-        <a href="https://www.linkedin.com/in/mewpk/" target="_blank" class="social-link" aria-label="LinkedIn">
-          <i class="fab fa-linkedin"></i>
-        </a>
-        <a href="https://www.facebook.com/mewpkk" target="_blank" class="social-link" aria-label="Facebook">
-          <i class="fab fa-facebook"></i>
-        </a>
-        <a href="https://www.instagram.com/mew_pkk/" target="_blank" class="social-link" aria-label="Instagram">
-          <i class="fab fa-instagram"></i>
-        </a>
-        <a href="mailto:psk.mewpk@gmail.com" class="social-link" aria-label="Email">
-          <i class="fas fa-envelope"></i>
-        </a>
-      </div>
-    </div>
-  </section>
+  <main id="top">
+    <!-- The cube stays beside the text: whole in the hero, pulled apart into layers in the stack -->
+    <div class="story">
+      <div class="stage" aria-hidden="true"><canvas class="cube"></canvas></div>
 
-  <!-- About Section -->
-  <section id="about" class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">About Me</span>
-        <h2 class="section-title">Who <em>I Am</em></h2>
-      </div>
-      <div class="about-content">
-        <div class="about-card eq-card">
-          <div class="about-icon">
-            <i class="fas fa-graduation-cap"></i>
-          </div>
-          <h3>Education</h3>
-          <p class="highlight-text">Computer Engineering</p>
-          <p>King Mongkut's Institute of Technology Ladkrabang (KMITL)</p>
-          <span class="badge">Expected 2026</span>
-        </div>
-        <div class="about-card eq-card">
-          <div class="about-icon">
-            <i class="fas fa-rocket"></i>
-          </div>
-          <h3>Experience</h3>
-          <p class="highlight-text">4+ Years</p>
-          <p>Building production-grade systems and leading DevOps initiatives</p>
-          <span class="badge">Professional</span>
-        </div>
-        <div class="about-card eq-card">
-          <div class="about-icon">
-            <i class="fas fa-trophy"></i>
-          </div>
-          <h3>Achievements</h3>
-          <p class="highlight-text">Multiple Awards</p>
-          <p>Robot-Sillapa 🥇<br>STEM Robotic 🥉<br>Great Thinker 🏆</p>
-          <span class="badge">Award Winner</span>
-        </div>
+      <div class="story-text">
+        <header class="hero" data-layer="-1">
+          <p class="me"><img src="assets/me-face.webp" alt="" width="60" height="60"><span><strong>Patsakorn Thong-un (Mew)</strong><span class="open-to">Available for opportunities</span></span></p>
+          <h1>I build the app and <span class="eq-gradient-text">the platform under it</span></h1>
+          <p class="hero-lede">DevOps engineer and full-stack developer. Now a Platform Service Engineer at SCB TechX, certified CKA and CKAD.</p>
+          <p class="hero-cta"><a class="eq-btn" href="#contact">Get in touch</a><a class="eq-btn eq-btn--quiet" href="#experience">See my work</a></p>
+        </header>
+
+        <section id="skills" aria-labelledby="skills-title">
+          <h2 class="visually-hidden" id="skills-title">Stack</h2>
+        <article class="step" id="application" data-layer="2">
+          <h3>Application</h3>
+          <p class="step-lede">What people use: web front ends, the APIs behind them and their data.</p>
+          <dl class="skills">
+            <div><dt>Languages</dt><dd><ul><li class="top">Python <small>Expert</small></li><li class="top">JavaScript <small>Expert</small></li><li class="top">HTML <small>Expert</small></li><li class="top">CSS <small>Expert</small></li><li>TypeScript</li><li>Go</li><li>Java</li><li>C</li><li>C++</li><li>C#</li></ul></dd></div>
+            <div><dt>Frontend</dt><dd><ul><li class="top">React <small>Expert</small></li><li class="top">Tailwind CSS <small>Expert</small></li><li>Next.js</li><li>Redux</li><li>Material UI</li><li>Chakra UI</li><li>Ant Design</li><li>Figma</li></ul></dd></div>
+            <div><dt>Backend</dt><dd><ul><li class="top">Express.js <small>Expert</small></li><li>NestJS</li><li>Node.js</li><li>Spring Boot</li><li>.NET</li><li>Postman</li></ul></dd></div>
+            <div><dt>Database</dt><dd><ul><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li></ul></dd></div>
+          </dl>
+          <p class="proof">At Artmosphere I built an AI-powered platform that detects copyright infringement, with Next.js, NestJS and PostgreSQL.</p>
+        </article>
+
+        <article class="step" id="delivery" data-layer="1">
+          <h3>Delivery</h3>
+          <p class="step-lede">How a change gets from a commit to production, and what checks it on the way.</p>
+          <dl class="skills">
+            <div><dt>CI/CD</dt><dd><ul><li class="top">Git <small>Advanced</small></li><li class="top">GitHub <small>Advanced</small></li><li>GitHub Actions</li><li>Jenkins</li><li>GitLab</li></ul></dd></div>
+            <div><dt>Security</dt><dd><ul><li>HashiCorp Vault</li><li>SonarQube</li><li>Pentest</li><li>Vulnerability assessment</li></ul></dd></div>
+            <div><dt>Practices</dt><dd><ul><li>DevSecOps</li><li>SRE</li><li>Agile (Scrum)</li></ul></dd></div>
+          </dl>
+          <p class="proof">At SCB TechX I design Jenkins pipelines with SonarQube scanning for code quality and security.</p>
+        </article>
+
+        <article class="step" id="platform" data-layer="0">
+          <h3>Platform</h3>
+          <p class="step-lede">What all of it runs on, and how I know it is still running.</p>
+          <dl class="skills">
+            <div><dt>Containers</dt><dd><ul><li class="top">Kubernetes <small>Advanced</small></li><li class="top">Docker <small>Advanced</small></li><li class="top">Kubespray <small>Advanced</small></li><li>Helm</li><li>Kubesphere</li><li>containerd</li></ul></dd></div>
+            <div><dt>Cloud</dt><dd><ul><li>AWS</li><li>Azure</li><li>GCP</li><li>Cloudflare</li><li>Terraform</li><li>Ansible</li></ul></dd></div>
+            <div><dt>Operations</dt><dd><ul><li class="top">Airflow <small>Expert</small></li><li class="top">Linux <small>Advanced</small></li><li>Prometheus</li><li>Grafana</li><li>Nginx</li></ul></dd></div>
+            <div><dt>Storage</dt><dd><ul><li>GlusterFS</li><li>NFS Ganesha</li></ul></dd></div>
+          </dl>
+          <p class="proof">At Cloud NC I managed a Kubernetes cluster of 100+ VMs at 99.9% uptime.</p>
+        </article>
+        </section>
       </div>
     </div>
-  </section>
 
-  <!-- Skills Section -->
-  <section id="skills" class="section section-dark">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">My Skills</span>
-        <h2 class="section-title">Technical <em>Expertise</em></h2>
+    <section id="experience" class="section" aria-labelledby="experience-title">
+      <div class="section-head">
+        <h2 id="experience-title">Work since 2022</h2>
+        <p>Five companies on one calendar. Open one to see the work.</p>
       </div>
+      <div class="jobs">
+        <div class="axis" aria-hidden="true"><div class="track"><span style="--at:1">2023</span><span style="--at:13">2024</span><span style="--at:25">2025</span><span style="--at:37">2026</span></div></div>
+        <details class="job" name="job" open>
+          <summary>
+            <span class="job-who"><strong>SCB TechX</strong><span>Platform Service Engineer</span><time>Apr 2025 to now</time></span>
+            <span class="track"><span class="bar bar-now" style="--from:28;--to:var(--now)"></span></span>
+          </summary>
+          <div class="job-body">
+          <section><ul><li>Architected CI/CD pipelines using Jenkins for automated deployments</li><li>Designed cloud infrastructure on AWS and Azure using Terraform (IaC)</li><li>Orchestrated containerized apps on Kubernetes with Helm charts</li><li>Integrated SonarQube for code quality and security scanning</li><li>Developed Apache Airflow workflows for data pipelines and ETL</li></ul></section>
+          </div>
+        </details>
 
-      <div class="skills-container">
-        <!-- DevOps -->
-        <div class="skill-category eq-card">
-          <div class="skill-header">
-            <div class="skill-icon">
-              <i class="fas fa-infinity"></i>
-            </div>
-            <div>
-              <h3>DevOps & Cloud</h3>
-              <span class="skill-level">Main Expertise</span>
-            </div>
+        <details class="job" name="job">
+          <summary>
+            <span class="job-who"><strong>Cloud NC</strong><span>DevOps Engineer and Full-Stack Developer</span><time>Apr 2024 to Dec 2025</time></span>
+            <span class="track"><span class="bar" style="--from:16;--to:37"></span></span>
+          </summary>
+          <div class="job-body">
+          <section><h4>DevOps Engineer</h4><ul><li>Managed Kubernetes cluster with 100+ VMs achieving 99.9% uptime</li><li>Implemented CI/CD pipelines using GitHub Actions</li><li>Utilized Terraform for IaC to provision Azure resources</li><li>Configured monitoring with Prometheus and Grafana</li><li>Implemented distributed storage with GlusterFS and NFS Ganesha</li></ul></section>
+          <section><h4>Full-Stack Developer</h4><ul><li>Developed travel platform and e-commerce platform</li><li>Used Next.js for server-side rendering</li><li>Built high-performance backend services with Go</li><li>Used PostgreSQL and Docker for deployments</li></ul></section>
           </div>
-          <div class="skill-tags">
-            <span class="tag"><i class="devicon-kubernetes-plain"></i> Kubernetes (Advanced)</span>
-            <span class="tag"><i class="devicon-docker-plain"></i> Docker (Advanced)</span>
-            <span class="tag"><i class="devicon-terraform-plain"></i> Terraform</span>
-            <span class="tag"><i class="devicon-ansible-plain"></i> Ansible</span>
-            <span class="tag"><i class="devicon-amazonwebservices-original"></i> AWS</span>
-            <span class="tag"><i class="devicon-azure-plain"></i> Azure</span>
-            <span class="tag"><i class="devicon-googlecloud-plain"></i> GCP</span>
-            <span class="tag"><i class="devicon-jenkins-plain"></i> Jenkins</span>
-            <span class="tag"><i class="devicon-github-original"></i> GitHub Actions</span>
-            <span class="tag"><i class="devicon-prometheus-original"></i> Prometheus</span>
-            <span class="tag"><i class="devicon-grafana-original"></i> Grafana</span>
-            <span class="tag"><i class="fas fa-wind"></i> Airflow (Expert)</span>
-            <span class="tag"><i class="fas fa-dharmachakra"></i> Helm</span>
-            <span class="tag"><i class="fas fa-dharmachakra"></i> Kubespray (Advanced)</span>
-            <span class="tag"><i class="fas fa-dharmachakra"></i> Kubesphere</span>
-            <span class="tag"><i class="fas fa-box"></i> Containerd</span>
-          </div>
-        </div>
+        </details>
 
-        <!-- Languages -->
-        <div class="skill-category eq-card">
-          <div class="skill-header">
-            <div class="skill-icon">
-              <i class="fas fa-code"></i>
-            </div>
-            <div>
-              <h3>Languages</h3>
-              <span class="skill-level">Expert Level</span>
-            </div>
+        <details class="job" name="job">
+          <summary>
+            <span class="job-who"><strong>Artmosphere</strong><span>DevOps Engineer and Full-Stack Developer</span><time>Feb 2024 to May 2025</time></span>
+            <span class="track"><span class="bar" style="--from:14;--to:30"></span></span>
+          </summary>
+          <div class="job-body">
+          <section><h4>DevOps Engineer</h4><ul><li>Implemented CI/CD pipelines using GitHub Actions</li><li>Managed cloud infrastructure on GCP including Cloud Run</li><li>Developed IaC using Terraform for cloud resources</li><li>Utilized Docker for containerization across environments</li></ul></section>
+          <section><h4>Full-Stack Developer</h4><ul><li>Developed AI-powered platform for copyright infringement detection</li><li>Built frontend with Next.js and backend with Nest.js</li><li>Used PostgreSQL for data persistence</li></ul></section>
           </div>
-          <div class="skill-tags">
-            <span class="tag"><i class="devicon-python-plain"></i> Python (Expert)</span>
-            <span class="tag"><i class="devicon-javascript-plain"></i> JavaScript (Expert)</span>
-            <span class="tag"><i class="devicon-typescript-plain"></i> TypeScript</span>
-            <span class="tag"><i class="devicon-go-plain"></i> Go</span>
-            <span class="tag"><i class="devicon-java-plain"></i> Java</span>
-            <span class="tag"><i class="devicon-c-plain"></i> C</span>
-            <span class="tag"><i class="devicon-cplusplus-plain"></i> C++</span>
-            <span class="tag"><i class="devicon-csharp-plain"></i> C#</span>
-            <span class="tag"><i class="devicon-html5-plain"></i> HTML (Expert)</span>
-            <span class="tag"><i class="devicon-css3-plain"></i> CSS (Expert)</span>
-          </div>
-        </div>
+        </details>
 
-        <!-- Frontend -->
-        <div class="skill-category eq-card">
-          <div class="skill-header">
-            <div class="skill-icon">
-              <i class="fas fa-palette"></i>
-            </div>
-            <div>
-              <h3>Frontend</h3>
-              <span class="skill-level">Expert Level</span>
-            </div>
+        <details class="job" name="job">
+          <summary>
+            <span class="job-who"><strong>Codekit Innovation</strong><span>Full-Stack Developer</span><time>Nov 2023 to Jun 2024</time></span>
+            <span class="track"><span class="bar" style="--from:11;--to:19"></span></span>
+          </summary>
+          <div class="job-body">
+          <section><ul><li>Developed video streaming platform and CMS</li><li>Implemented user authentication, content upload, real-time streaming</li><li>Utilized Docker for containerization</li></ul></section>
           </div>
-          <div class="skill-tags">
-            <span class="tag"><i class="devicon-react-original"></i> React (Expert)</span>
-            <span class="tag"><i class="devicon-nextjs-original"></i> Next.js</span>
-            <span class="tag"><i class="devicon-tailwindcss-plain"></i> Tailwind CSS (Expert)</span>
-            <span class="tag"><i class="devicon-materialui-plain"></i> Material UI</span>
-            <span class="tag"><i class="fas fa-bolt"></i> Chakra UI</span>
-            <span class="tag"><i class="fas fa-gem"></i> Ant Design</span>
-            <span class="tag"><i class="devicon-redux-original"></i> Redux</span>
-          </div>
-        </div>
+        </details>
 
-        <!-- Backend -->
-        <div class="skill-category eq-card">
-          <div class="skill-header">
-            <div class="skill-icon">
-              <i class="fas fa-server"></i>
-            </div>
-            <div>
-              <h3>Backend</h3>
-              <span class="skill-level">Expert Level</span>
-            </div>
+        <details class="job" name="job">
+          <summary>
+            <span class="job-who"><strong>Rudimentech</strong><span>Full-Stack Developer</span><time>Dec 2022 to May 2023</time></span>
+            <span class="track"><span class="bar" style="--from:0;--to:6"></span></span>
+          </summary>
+          <div class="job-body">
+          <section><ul><li>Developed full-stack apps with React and Spring Boot</li><li>Used Material-UI for responsive design</li><li>Built PDF management tools (split, merge, combine)</li></ul></section>
           </div>
-          <div class="skill-tags">
-            <span class="tag"><i class="devicon-express-original"></i> Express.js (Expert)</span>
-            <span class="tag"><i class="devicon-nestjs-plain"></i> NestJS</span>
-            <span class="tag"><i class="devicon-spring-plain"></i> Spring Boot</span>
-            <span class="tag"><i class="devicon-dotnetcore-plain"></i> .NET</span>
-            <span class="tag"><i class="devicon-nodejs-plain"></i> Node.js</span>
-            <span class="tag"><i class="devicon-nginx-original"></i> Nginx</span>
-          </div>
-        </div>
-
-        <!-- Database -->
-        <div class="skill-category eq-card">
-          <div class="skill-header">
-            <div class="skill-icon">
-              <i class="fas fa-database"></i>
-            </div>
-            <div>
-              <h3>Database</h3>
-              <span class="skill-level">Advanced</span>
-            </div>
-          </div>
-          <div class="skill-tags">
-            <span class="tag"><i class="devicon-postgresql-plain"></i> PostgreSQL</span>
-            <span class="tag"><i class="devicon-mysql-plain"></i> MySQL</span>
-            <span class="tag"><i class="devicon-mongodb-plain"></i> MongoDB</span>
-          </div>
-        </div>
-
-        <!-- Security -->
-        <div class="skill-category eq-card">
-          <div class="skill-header">
-            <div class="skill-icon">
-              <i class="fas fa-shield-alt"></i>
-            </div>
-            <div>
-              <h3>Security</h3>
-              <span class="skill-level">DevSecOps</span>
-            </div>
-          </div>
-          <div class="skill-tags">
-            <span class="tag"><i class="fas fa-lock"></i> HashiCorp Vault</span>
-            <span class="tag"><i class="devicon-sonarqube-plain"></i> SonarQube</span>
-            <span class="tag"><i class="fas fa-bug"></i> Pentest</span>
-            <span class="tag"><i class="fas fa-search"></i> Vuln Assessment</span>
-          </div>
-        </div>
-
-        <!-- Tools & Systems -->
-        <div class="skill-category eq-card">
-          <div class="skill-header">
-            <div class="skill-icon">
-              <i class="fas fa-tools"></i>
-            </div>
-            <div>
-              <h3>Tools & Systems</h3>
-              <span class="skill-level">Advanced</span>
-            </div>
-          </div>
-          <div class="skill-tags">
-            <span class="tag"><i class="devicon-git-plain"></i> Git (Advanced)</span>
-            <span class="tag"><i class="devicon-github-original"></i> GitHub (Advanced)</span>
-            <span class="tag"><i class="devicon-gitlab-plain"></i> GitLab</span>
-            <span class="tag"><i class="devicon-linux-plain"></i> Linux (Advanced)</span>
-            <span class="tag"><i class="fas fa-cloud"></i> Cloudflare</span>
-            <span class="tag"><i class="fas fa-hdd"></i> GlusterFS</span>
-            <span class="tag"><i class="fas fa-hdd"></i> NFS Ganesha</span>
-            <span class="tag"><i class="devicon-figma-plain"></i> Figma</span>
-            <span class="tag"><i class="fas fa-paper-plane"></i> Postman</span>
-          </div>
-        </div>
-
-        <!-- Methodologies -->
-        <div class="skill-category eq-card">
-          <div class="skill-header">
-            <div class="skill-icon">
-              <i class="fas fa-sitemap"></i>
-            </div>
-            <div>
-              <h3>Methodologies</h3>
-              <span class="skill-level">Professional</span>
-            </div>
-          </div>
-          <div class="skill-tags">
-            <span class="tag"><i class="fas fa-sync-alt"></i> Agile (Scrum)</span>
-            <span class="tag"><i class="fas fa-heartbeat"></i> SRE</span>
-            <span class="tag"><i class="fas fa-shield-alt"></i> DevSecOps</span>
-          </div>
-        </div>
+        </details>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Experience Section -->
-  <section id="experience" class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">My Journey</span>
-        <h2 class="section-title">Work <em>Experience</em></h2>
-      </div>
-
-      <div class="timeline">
-        <!-- SCB TechX -->
-        <div class="timeline-item">
-          <div class="timeline-marker">
-            <i class="fas fa-building"></i>
-          </div>
-          <div class="timeline-content eq-card">
-            <div class="timeline-header">
-              <span class="timeline-date">Apr 2025 - Present</span>
-              <span class="timeline-badge current">Current</span>
-            </div>
-            <h3>Platform Service Engineer</h3>
-            <h4>SCB TechX Co., Ltd.</h4>
-            <ul class="timeline-list">
-              <li>Architected CI/CD pipelines using Jenkins for automated deployments</li>
-              <li>Designed cloud infrastructure on AWS and Azure using Terraform (IaC)</li>
-              <li>Orchestrated containerized apps on Kubernetes with Helm charts</li>
-              <li>Integrated SonarQube for code quality and security scanning</li>
-              <li>Developed Apache Airflow workflows for data pipelines and ETL</li>
-            </ul>
-            <div class="timeline-tags">
-              <span>Jenkins</span>
-              <span>Terraform</span>
-              <span>AWS</span>
-              <span>Azure</span>
-              <span>Airflow</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Cloud NC - DevOps -->
-        <div class="timeline-item">
-          <div class="timeline-marker">
-            <i class="fas fa-cloud"></i>
-          </div>
-          <div class="timeline-content eq-card">
-            <div class="timeline-header">
-              <span class="timeline-date">Apr 2024 - Dec 2025</span>
-            </div>
-            <h3>DevOps Engineer</h3>
-            <h4>Cloud NC Co., Ltd.</h4>
-            <ul class="timeline-list">
-              <li>Managed Kubernetes cluster with 100+ VMs achieving 99.9% uptime</li>
-              <li>Implemented CI/CD pipelines using GitHub Actions</li>
-              <li>Utilized Terraform for IaC to provision Azure resources</li>
-              <li>Configured monitoring with Prometheus and Grafana</li>
-              <li>Implemented distributed storage with GlusterFS and NFS Ganesha</li>
-            </ul>
-            <div class="timeline-tags">
-              <span>Kubernetes</span>
-              <span>GitHub Actions</span>
-              <span>Terraform</span>
-              <span>Azure</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Artmosphere - DevOps -->
-        <div class="timeline-item">
-          <div class="timeline-marker">
-            <i class="fas fa-palette"></i>
-          </div>
-          <div class="timeline-content eq-card">
-            <div class="timeline-header">
-              <span class="timeline-date">Feb 2024 - May 2025</span>
-            </div>
-            <h3>DevOps Engineer</h3>
-            <h4>Artmosphere Co., Ltd.</h4>
-            <ul class="timeline-list">
-              <li>Implemented CI/CD pipelines using GitHub Actions</li>
-              <li>Managed cloud infrastructure on GCP including Cloud Run</li>
-              <li>Developed IaC using Terraform for cloud resources</li>
-              <li>Utilized Docker for containerization across environments</li>
-            </ul>
-            <div class="timeline-tags">
-              <span>GCP</span>
-              <span>Cloud Run</span>
-              <span>Terraform</span>
-              <span>Docker</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Artmosphere - Full-Stack -->
-        <div class="timeline-item">
-          <div class="timeline-marker">
-            <i class="fas fa-brain"></i>
-          </div>
-          <div class="timeline-content eq-card">
-            <div class="timeline-header">
-              <span class="timeline-date">Feb 2024 - May 2025</span>
-            </div>
-            <h3>Full-Stack Developer</h3>
-            <h4>Artmosphere Co., Ltd.</h4>
-            <ul class="timeline-list">
-              <li>Developed AI-powered platform for copyright infringement detection</li>
-              <li>Built frontend with Next.js and backend with Nest.js</li>
-              <li>Used PostgreSQL for data persistence</li>
-            </ul>
-            <div class="timeline-tags">
-              <span>Next.js</span>
-              <span>Nest.js</span>
-              <span>PostgreSQL</span>
-              <span>AI</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Cloud NC - Full-Stack -->
-        <div class="timeline-item">
-          <div class="timeline-marker">
-            <i class="fas fa-plane"></i>
-          </div>
-          <div class="timeline-content eq-card">
-            <div class="timeline-header">
-              <span class="timeline-date">Apr 2024 - Dec 2025</span>
-            </div>
-            <h3>Full-Stack Developer</h3>
-            <h4>Cloud NC Co., Ltd.</h4>
-            <ul class="timeline-list">
-              <li>Developed travel platform and e-commerce platform</li>
-              <li>Used Next.js for server-side rendering</li>
-              <li>Built high-performance backend services with Go</li>
-              <li>Used PostgreSQL and Docker for deployments</li>
-            </ul>
-            <div class="timeline-tags">
-              <span>Next.js</span>
-              <span>Go</span>
-              <span>PostgreSQL</span>
-              <span>Docker</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Codekit Innovation -->
-        <div class="timeline-item">
-          <div class="timeline-marker">
-            <i class="fas fa-video"></i>
-          </div>
-          <div class="timeline-content eq-card">
-            <div class="timeline-header">
-              <span class="timeline-date">Nov 2023 - Jun 2024</span>
-            </div>
-            <h3>Full-Stack Developer</h3>
-            <h4>Codekit Innovation Co., Ltd.</h4>
-            <ul class="timeline-list">
-              <li>Developed video streaming platform and CMS</li>
-              <li>Implemented user authentication, content upload, real-time streaming</li>
-              <li>Utilized Docker for containerization</li>
-            </ul>
-            <div class="timeline-tags">
-              <span>Video Streaming</span>
-              <span>CMS</span>
-              <span>Docker</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Rudimentech -->
-        <div class="timeline-item">
-          <div class="timeline-marker">
-            <i class="fas fa-file-pdf"></i>
-          </div>
-          <div class="timeline-content eq-card">
-            <div class="timeline-header">
-              <span class="timeline-date">Dec 2022 - May 2023</span>
-            </div>
-            <h3>Full-Stack Developer</h3>
-            <h4>Rudimentech Co., Ltd.</h4>
-            <ul class="timeline-list">
-              <li>Developed full-stack apps with React and Spring Boot</li>
-              <li>Used Material-UI for responsive design</li>
-              <li>Built PDF management tools (split, merge, combine)</li>
-            </ul>
-            <div class="timeline-tags">
-              <span>React</span>
-              <span>Spring Boot</span>
-              <span>Material-UI</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Certifications Section -->
-  <section id="certifications" class="section section-dark">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Credentials</span>
-        <h2 class="section-title"><em>Certifications</em></h2>
-      </div>
-      <div class="cert-badges">
-        <div class="cert-badge eq-card">
-          <div class="cert-badge-icon">
-            <img src="assets/cka-badge.svg" alt="CKA Badge" loading="lazy">
-          </div>
-          <div class="cert-badge-info">
-            <span class="cert-badge-issuer">The Linux Foundation</span>
-            <h3>Certified Kubernetes Administrator</h3>
-            <span class="cert-badge-tag">CKA</span>
-          </div>
-          <div class="cert-badge-verified">
-            <i class="fas fa-check-circle"></i> Verified
-          </div>
-        </div>
-        <div class="cert-badge eq-card">
-          <div class="cert-badge-icon">
-            <img src="assets/ckad-badge.svg" alt="CKAD Badge" loading="lazy">
-          </div>
-          <div class="cert-badge-info">
-            <span class="cert-badge-issuer">The Linux Foundation</span>
-            <h3>Certified Kubernetes Application Developer</h3>
-            <span class="cert-badge-tag">CKAD</span>
-          </div>
-          <div class="cert-badge-verified">
-            <i class="fas fa-check-circle"></i> Verified
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact" class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Get In Touch</span>
-        <h2 class="section-title">Let's <em>Work Together</em></h2>
-      </div>
-      <div class="contact-content">
-        <p class="contact-description">
-          I'm always interested in hearing about new projects and opportunities.
-          Feel free to reach out!
-        </p>
-        <div class="contact-cards">
-          <a href="mailto:psk.mewpk@gmail.com" class="contact-card eq-card">
-            <div class="contact-icon">
-              <i class="fas fa-envelope"></i>
-            </div>
-            <h3>Email</h3>
-            <p>psk.mewpk@gmail.com</p>
+    <section id="certifications" class="section" aria-labelledby="certifications-title">
+      <div class="section-head"><h2 id="certifications-title">Credentials</h2></div>
+      <div class="creds">
+        <div class="certs">
+          <a class="cert eq-card" href="assets/CKA.jpg" target="_blank" rel="noopener">
+            <img src="assets/cka-badge.svg" alt="" width="132" height="132" loading="lazy">
+            <span><strong>Certified Kubernetes Administrator</strong><span>CKA, completed 22 February 2026</span><span class="more">View certificate</span></span>
           </a>
-          <a href="https://www.linkedin.com/in/mewpk/" target="_blank" class="contact-card eq-card">
-            <div class="contact-icon">
-              <i class="fab fa-linkedin"></i>
-            </div>
-            <h3>LinkedIn</h3>
-            <p>Patsakorn Thong-un</p>
-          </a>
-          <a href="https://github.com/mewpk" target="_blank" class="contact-card eq-card">
-            <div class="contact-icon">
-              <i class="fab fa-github"></i>
-            </div>
-            <h3>GitHub</h3>
-            <p>@mewpk</p>
+          <a class="cert eq-card" href="assets/CKAD.jpg" target="_blank" rel="noopener">
+            <img src="assets/ckad-badge.svg" alt="" width="132" height="132" loading="lazy">
+            <span><strong>Certified Kubernetes Application Developer</strong><span>CKAD, completed 26 February 2026</span><span class="more">View certificate</span></span>
           </a>
         </div>
+        <dl class="record" id="about">
+          <div><dt>Education</dt><dd><strong>Computer Engineering</strong>King Mongkut's Institute of Technology Ladkrabang (KMITL), expected 2026</dd></div>
+          <div><dt>Awards</dt><dd><strong>Robot-Sillapa, gold</strong><strong>STEM Robotic, bronze</strong><strong>Great Thinker</strong></dd></div>
+        </dl>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Footer -->
-  <footer class="footer eq-footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-brand">
-          <span class="brand-icon">M</span>
-          <span>Mew.dev</span>
-        </div>
-        <p>&copy; 2025 Patsakorn Thong-un. Built with passion.</p>
-        <div class="footer-socials">
-          <a href="https://github.com/mewpk" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/mewpk/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-          <a href="https://www.facebook.com/mewpkk" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-        </div>
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <img class="portrait" src="assets/me-portrait.webp" alt="Mew standing by a pond, phone in hand" width="1000" height="1225" loading="lazy">
+      <div>
+        <h2 id="contact-title">Let's work together</h2>
+        <p>I'm always interested in hearing about new projects and opportunities.</p>
+        <a class="mail" href="mailto:psk.mewpk@gmail.com">psk.mewpk@gmail.com</a>
+        <ul class="socials">
+          <li><a href="https://www.linkedin.com/in/mewpk/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/mewpk" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.facebook.com/mewpkk" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/mew_pkk/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
       </div>
-    </div>
-  </footer>
+    </section>
+  </main>
 
-  <!-- Back to Top -->
-  <a href="#hero" class="back-to-top" aria-label="Back to top">
-    <i class="fas fa-arrow-up"></i>
-  </a>
+  <footer class="eq-footer">&copy; 2025 Patsakorn Thong-un</footer>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
