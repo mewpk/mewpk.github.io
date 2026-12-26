@@ -99,7 +99,7 @@ main { position: relative; }
 .hero { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 72px; align-items: end; padding-top: 100px; }
 .hero > div { align-self: center; padding-bottom: 40px; }
 .me { margin-bottom: 24px; }
-.me strong, .open-to { display: block; }
+.me strong, .me [lang="th"], .open-to { display: block; }
 .open-to { color: var(--accent-text); }
 h1 { font-size: clamp(2.5rem, 5.8vw, 5rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; }
 .hero-lede { max-width: 33em; margin: 24px 0 32px; font-size: clamp(1.05rem, 1.5vw, 1.2rem); color: var(--eq-text-soft); }
